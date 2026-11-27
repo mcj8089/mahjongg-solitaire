@@ -1,0 +1,23 @@
+Mahjongg Solitaire — Game Info (English)
+=========================================
+
+Title:
+Mahjongg Solitaire — Jade Pavilion Edition
+
+Category:
+Puzzle (Tile-Matching · Mahjong Solitaire · Brain · Casual · 2D · Single-player · Browser · Free)
+
+TAGS:
+Casual, Puzzle, 2D, Single-player, Tile-Matching, Mahjong Solitaire, Mahjong Connect, Shanghai Solitaire, Brain Game, Time Challenge, Board Game, Browser Game, HTML5, Free-to-Play, No Download, Desktop and Mobile, Touch Controls, Mouse Controls
+
+Short Description:
+Mahjongg Solitaire — Jade Pavilion Edition is the timeless Shanghai-style tile-matching game, free in your browser. Match identical free tiles to clear the classic 144-tile Turtle board before the timer runs out. Tiles are free when nothing covers them and at least one side is open; flower tiles pair with any flower, season tiles pair with any season. Three hand-crafted boards, guaranteed solvable deals, 3 hints and 1 free shuffle — all wrapped in original painted tile art and a quiet pavilion ambience.
+
+How to Play:
+The rule is the classic Mahjongg Solitaire rule, and it takes one sentence: a tile is playable when nothing sits on top of it and at least one of its left or right sides is open. Free tiles glow softly so you can spot them at a glance. Tap one free tile, tap its identical twin somewhere else on the board, and both tiles lift off and vanish. Do that until the whole board is clear.
+
+Wildcards are built into the deck. Flower tiles don't need an exact twin — any flower pairs with any other flower, and the same goes for the four season tiles. That turns a stuck corner into an opening instead of a dead end, and it's the little shortcut that keeps a board moving when you think you've run out of pairs.
+
+Three hand-crafted boards rotate in. The Turtle layout is the full 144-tile classic, layered and stacked the way you remember; Courtyard trims it to 132 tiles for a mid-length run; Lantern cuts it down to 60 tiles for a quick clear. Every deal is shuffled then proven solvable before you ever see it, so you're never stuck by a bad layout — only by your own eyes.
+
+A ten-minute countdown keeps you moving. Every pair clears for 4 points, quick consecutive pairs earn a streak bonus, and leftover time converts into bonus points the moment you clear a board. You get 3 hints and 1 free shuffle per run, and if no matches remain on the board the game offers an automatic shuffle rather than letting you soft-lock. Win/lose summaries and your personal best are saved locally, and you can share a clear straight to Facebook, X, Reddit, WhatsApp, Telegram and more. No download, no install — just tap, pair, clear.

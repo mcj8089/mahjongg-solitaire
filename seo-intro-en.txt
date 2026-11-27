@@ -1,0 +1,32 @@
+Mahjongg Solitaire — Jade Pavilion Edition
+==========================================
+
+Play the timeless Mahjongg Solitaire (Mahjong Connect / Shanghai style) free
+in your browser. Match identical free tiles to clear the classic 144-tile
+Turtle board before the timer runs out.
+
+HOW TO PLAY
+- Tiles are "free" when nothing covers them and at least one side (left or
+  right) is open. Free tiles glow softly.
+- Tap two identical free tiles to remove them. Flower tiles pair with any
+  other flower; season tiles pair with any other season.
+- Clear all 144 tiles to win. Every pair scores +4, quick consecutive pairs
+  earn a streak bonus, and leftover time converts into bonus points.
+
+FEATURES
+- Three hand-crafted boards: Turtle (144 tiles), Courtyard (132) and
+  Lantern (60) — every deal is guaranteed solvable.
+- 10-minute countdown, 3 hints, 1 free shuffle, and an automatic shuffle
+  offer whenever no matches remain.
+- No-matching-left detection, score streaks, win/lose summaries and a
+  personal best board saved locally.
+- Fully original painted tile art, ambient pavilion music and hand-tuned
+  sound effects.
+- Playable with mouse or touch on desktop, tablet and phone (landscape).
+
+Share your victories to Facebook, X, Reddit, WhatsApp, Telegram and more.
+
+Play now at https://pipygames.com/games/mahjongg-solitaire
+
+Keywords: mahjong solitaire, mahjongg, mah jong, tile matching, shanghai,
+free mahjong game, browser mahjong, mahjong connect, puzzle game

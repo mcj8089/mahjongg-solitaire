@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d3a2a">
+  <title>Mahjongg Solitaire — Jade Pavilion Edition | Pipy Games</title>
+  <meta name="description" content="The classic 144-tile Mahjongg Solitaire. Pair free tiles, use hints and shuffles wisely, and clear the board before the timer runs out. A free browser game by Pipy Games.">
+  <link rel="canonical" href="https://pipygames.com/games/mahjongg-solitaire/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pipy Games">
+  <meta property="og:title" content="Mahjongg Solitaire — Jade Pavilion Edition">
+  <meta property="og:description" content="Match the free tiles. Clear the turtle. Beat the clock. The classic 144-tile Mahjongg Solitaire, free in your browser.">
+  <meta property="og:url" content="https://pipygames.com/games/mahjongg-solitaire/">
+  <meta property="og:image" content="https://pipygames.com/games/mahjongg-solitaire/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mahjongg Solitaire — Jade Pavilion Edition">
+  <meta name="twitter:description" content="Match the free tiles. Clear the turtle. Beat the clock.">
+  <meta name="twitter:image" content="https://pipygames.com/games/mahjongg-solitaire/assets/images/og-cover.jpg">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+
+    <!-- ============================================================ SPLASH -->
+    <section class="screen screen--splash is-active" id="screen-splash">
+      <div class="screen__bg splash__bg" style="background-image:url('assets/images/hero-pavilion.jpg')"></div>
+      <div class="screen__wash"></div>
+      <div class="splash">
+        <p class="splash__brand">Pipy Games <span class="splash__brand-dot">·</span> presents</p>
+        <h1 class="splash__title"><span class="splash__title-main">Mahjongg</span><span class="splash__title-sub">Solitaire</span></h1>
+        <p class="splash__sub" data-i18n="app.subtitle"></p>
+        <canvas id="splash-tiles" class="splash__tiles" aria-hidden="true"></canvas>
+        <div class="splash__load" id="splash-load">
+          <p class="splash__line" id="splash-line" data-i18n="splash.loading"></p>
+          <div class="splash__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="splash__fill" id="splash-fill"></span>
+            <span class="splash__shine"></span>
+          </div>
+          <p class="splash__percent" id="splash-percent">0%</p>
+        </div>
+        <button class="btn btn--primary btn--enter" id="btn-enter" type="button" disabled data-i18n="app.enter"></button>
+        <p class="splash__hint" data-i18n="app.enterHint"></p>
+        <p class="splash__foot"><span class="splash__url">pipygames.com</span><span class="splash__sep">✦</span><span data-i18n="app.health"></span></p>
+      </div>
+    </section>
+
+    <!-- ============================================================== MENU -->
+    <section class="screen screen--menu" id="screen-menu">
+      <div class="screen__bg" style="background-image:url('assets/images/hero-pavilion.jpg')"></div>
+      <div class="menu__shade"></div>
+      <header class="menu__top">
+        <span class="brand"><span class="brand__seal">麻</span><span class="brand__word">Pipy Games</span></span>
+        <div class="menu__tools">
+          <button class="icon-btn" id="btn-music" type="button" data-icon="music" data-i18n-aria="a11y.music">♪</button>
+          <button class="icon-btn" id="btn-sfx" type="button" data-icon="sound" data-i18n-aria="a11y.sound">♪</button>
+          <button class="icon-btn" id="btn-settings" type="button" data-i18n-aria="a11y.settings" data-i18n-title="hud.settings">⚙</button>
+        </div>
+      </header>
+      <div class="menu__stage">
+        <h2 class="menu__title"><span>Mahjongg</span><em>Solitaire</em></h2>
+        <p class="menu__tagline" data-i18n="app.tagline"></p>
+        <div class="menu__actions">
+          <button class="btn btn--primary btn--play" id="btn-play" type="button" data-i18n="menu.play"></button>
+          <div class="menu__row">
+            <button class="btn btn--ghost" id="btn-boards" type="button" data-i18n="menu.boards"></button>
+            <button class="btn btn--ghost" id="btn-howto" type="button" data-i18n="menu.howto"></button>
+            <button class="btn btn--ghost" id="btn-share-menu" type="button" data-i18n="menu.share"></button>
+          </div>
+        </div>
+        <div class="menu__meta">
+          <div class="plaque"><span data-i18n="menu.best"></span><strong id="menu-best">0</strong></div>
+          <div class="plaque"><span data-i18n="menu.fastest"></span><strong id="menu-fastest">—</strong></div>
+          <div class="plaque"><span data-i18n="menu.games"></span><strong id="menu-games">0</strong></div>
+          <div class="plaque"><span data-i18n="menu.wins"></span><strong id="menu-wins">0</strong></div>
+        </div>
+      </div>
+      <footer class="menu__foot"><span data-i18n="app.footer"></span><span class="menu__sep">✦</span><span data-i18n="app.health"></span></footer>
+    </section>
+
+    <!-- ============================================================ BOARDS -->
+    <section class="screen screen--boards" id="screen-boards">
+      <div class="screen__bg" style="background-image:url('assets/images/hero-pavilion.jpg')"></div>
+      <div class="boards__veil"></div>
+      <header class="boards__top">
+        <button class="icon-btn" id="btn-boards-back" type="button" data-i18n-aria="common.back">‹</button>
+        <div>
+          <h2 class="screen-title" data-i18n="levels.title"></h2>
+          <p class="screen-sub" data-i18n="levels.subtitle"></p>
+        </div>
+      </header>
+      <div class="boards__grid" id="board-grid"></div>
+    </section>
+
+    <!-- ============================================================== GAME -->
+    <section class="screen screen--game" id="screen-game">
+      <div class="screen__bg" style="background-image:url('assets/images/table-felt.jpg')"></div>
+      <div class="game__vignette"></div>
+
+      <header class="hud">
+        <div class="hud__stats">
+          <div class="hud__pill hud__pill--matches"><span data-i18n="hud.matches"></span><strong id="hud-matches">0</strong></div>
+          <div class="hud__pill hud__pill--time"><span data-i18n="hud.time"></span><strong id="hud-time">10:00</strong></div>
+          <div class="hud__pill hud__pill--score"><span data-i18n="hud.score"></span><strong id="hud-score">0</strong></div>
+          <div class="hud__pill hud__pill--tiles"><span data-i18n="hud.tiles"></span><strong id="hud-tiles">×144</strong></div>
+        </div>
+        <div class="hud__name" id="board-name"></div>
+        <div class="hud__tools">
+          <button class="icon-btn" id="btn-help" type="button" data-i18n-aria="hud.help" data-i18n-title="hud.help">?</button>
+          <button class="icon-btn" id="btn-settings-game" type="button" data-i18n-aria="a11y.settings" data-i18n-title="hud.settings">⚙</button>
+          <button class="icon-btn" id="btn-music-game" type="button" data-i18n-aria="a11y.music">♪</button>
+          <button class="icon-btn" id="btn-sfx-game" type="button" data-i18n-aria="a11y.sound">♪</button>
+          <button class="icon-btn" id="btn-pause" type="button" data-i18n-aria="a11y.pause" data-i18n-title="hud.pause">❚❚</button>
+        </div>
+      </header>
+
+      <div class="stage" id="stage">
+        <canvas id="board-canvas" class="board-canvas"></canvas>
+      </div>
+
+      <p class="game__whisper" id="game-whisper" aria-live="polite"></p>
+
+      <div class="game__powers">
+        <button class="power-btn power-btn--hint" id="btn-hint" type="button" data-i18n-title="hud.hint">
+          <span class="power-btn__icon">💡</span><span class="power-btn__label" data-i18n="hud.hint" data-i18n-keep></span><span class="power-btn__count" id="hint-count">3</span>
+        </button>
+        <button class="power-btn power-btn--shuffle" id="btn-shuffle" type="button" data-i18n-title="shuffle.use">
+          <span class="power-btn__icon">🔄</span><span class="power-btn__label" data-i18n="shuffle.use" data-i18n-keep></span><span class="power-btn__count" id="shuffle-count">1</span>
+        </button>
+      </div>
+
+      <div class="tutorial" id="tutorial-layer" hidden></div>
+    </section>
+
+    <!-- ============================================================ MODALS -->
+    <div class="modal-root" id="modal-root" aria-hidden="true">
+      <div class="modal-backdrop" id="modal-backdrop"></div>
+
+      <section class="modal modal--pause" data-modal="pause" role="dialog" aria-modal="true">
+        <div class="panel">
+          <button class="panel__close" type="button" data-close data-i18n-aria="a11y.close">✕</button>
+          <h2 class="panel__title" data-i18n="pause.title"></h2>
+          <p class="panel__sub" data-i18n="pause.subtitle"></p>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-resume" type="button" data-i18n="pause.resume"></button>
+            <button class="btn btn--ghost" id="btn-restart" type="button" data-i18n="pause.restart"></button>
+            <button class="btn btn--ghost" id="btn-pause-settings" type="button" data-i18n="settings.title"></button>
+            <button class="btn btn--quiet" id="btn-quit" type="button" data-i18n="pause.quit"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal modal--settings" data-modal="settings" role="dialog" aria-modal="true">
+        <div class="panel panel--wide">
+          <button class="panel__close" type="button" data-close data-i18n-aria="a11y.close">✕</button>
+          <h2 class="panel__title" data-i18n="settings.title"></h2>
+          <h3 class="panel__group" data-i18n="settings.audio"></h3>
+          <div class="set-row">
+            <div class="set-row__text"><h4 data-i18n="settings.music"></h4><p data-i18n="settings.musicVolume"></p></div>
+            <div class="set-row__controls">
+              <label class="switch"><input type="checkbox" id="set-music"><span class="switch__track"></span></label>
+              <input type="range" id="set-music-vol" min="0" max="100" step="1">
+            </div>
+          </div>
+          <div class="set-row">
+            <div class="set-row__text"><h4 data-i18n="settings.sfx"></h4><p data-i18n="settings.sfxVolume"></p></div>
+            <div class="set-row__controls">
+              <label class="switch"><input type="checkbox" id="set-sfx"><span class="switch__track"></span></label>
+              <input type="range" id="set-sfx-vol" min="0" max="100" step="1">
+            </div>
+          </div>
+          <h3 class="panel__group" data-i18n="settings.assist"></h3>
+          <div class="set-row">
+            <div class="set-row__text"><h4 data-i18n="settings.highlight"></h4><p data-i18n="settings.highlightHint"></p></div>
+            <label class="switch"><input type="checkbox" id="set-highlight"><span class="switch__track"></span></label>
+          </div>
+          <h3 class="panel__group" data-i18n="settings.reset"></h3>
+          <div class="set-row">
+            <div class="set-row__text"><h4 data-i18n="settings.tutorial"></h4><p data-i18n="settings.tutorialHint"></p></div>
+            <button class="btn btn--small" id="btn-replay-tutorial" type="button" data-i18n="settings.tutorialBtn"></button>
+          </div>
+          <div class="set-row">
+            <div class="set-row__text"><h4 data-i18n="settings.reset"></h4><p data-i18n="settings.resetHint"></p></div>
+            <button class="btn btn--small btn--danger" id="btn-reset" type="button" data-i18n="settings.reset"></button>
+          </div>
+          <p class="panel__note" data-i18n="settings.privacy"></p>
+        </div>
+      </section>
+
+      <section class="modal modal--howto" data-modal="howto" role="dialog" aria-modal="true">
+        <div class="panel panel--wide panel--scroll">
+          <button class="panel__close" type="button" data-close data-i18n-aria="a11y.close">✕</button>
+          <h2 class="panel__title" data-i18n="howto.title"></h2>
+          <p class="panel__sub" data-i18n="howto.intro"></p>
+          <div class="howto">
+            <article><span class="howto__num">I</span><div><h3 data-i18n="howto.step1Title"></h3><p data-i18n="howto.step1Body"></p></div></article>
+            <article><span class="howto__num">II</span><div><h3 data-i18n="howto.step2Title"></h3><p data-i18n="howto.step2Body"></p></div></article>
+            <article><span class="howto__num">III</span><div><h3 data-i18n="howto.step3Title"></h3><p data-i18n="howto.step3Body"></p></div></article>
+            <article><span class="howto__num">IV</span><div><h3 data-i18n="howto.step4Title"></h3><p data-i18n="howto.step4Body"></p></div></article>
+          </div>
+          <div class="howto__cols">
+            <div><h4 data-i18n="howto.controls"></h4><p data-i18n="howto.keyboard"></p><p data-i18n="howto.touch"></p></div>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-howto-start" type="button" data-i18n="howto.start"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal modal--share" data-modal="share" role="dialog" aria-modal="true">
+        <div class="panel panel--wide panel--scroll">
+          <button class="panel__close" type="button" data-close data-i18n-aria="a11y.close">✕</button>
+          <h2 class="panel__title" data-i18n="share.title"></h2>
+          <p class="panel__sub" data-i18n="share.subtitle"></p>
+          <div class="share__body">
+            <div class="share__preview">
+              <canvas id="share-canvas" width="1080" height="1350"></canvas>
+              <span class="share__preview-tag" data-i18n="share.preview"></span>
+            </div>
+            <div class="share__controls">
+              <label class="field"><span data-i18n="share.nickname"></span>
+                <input type="text" id="share-nickname" maxlength="18" data-i18n-placeholder="share.nicknamePlaceholder">
+              </label>
+              <label class="field"><span data-i18n="share.caption"></span>
+                <textarea id="share-caption" rows="3" readonly></textarea>
+              </label>
+              <div class="share__channels" id="share-channels"></div>
+              <p class="share__note" data-i18n="share.note"></p>
+              <div class="share__actions">
+                <button class="btn btn--primary" id="btn-download-card" type="button" data-i18n="share.download"></button>
+                <button class="btn btn--ghost" id="btn-native-share" type="button" data-i18n="share.native"></button>
+              </div>
+              <div class="share__copyrow">
+                <button class="link-btn" id="btn-copy-caption" type="button" data-i18n="share.copy"></button>
+                <button class="link-btn" id="btn-copy-link" type="button" data-i18n="share.copyLink"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal modal--win" data-modal="win" role="dialog" aria-modal="true">
+        <div class="panel panel--result panel--win">
+          <div class="result__glow" aria-hidden="true"></div>
+          <h2 class="panel__title panel__title--gold" data-i18n="win.title"></h2>
+          <p class="panel__sub" data-i18n="win.subtitle"></p>
+          <p class="result__badge" id="win-newbest" hidden data-i18n="win.newBest"></p>
+          <p class="result__badge result__badge--jade" id="win-perfect" hidden data-i18n="win.perfect"></p>
+          <div class="result__stats">
+            <div><span data-i18n="win.score"></span><strong id="win-score">0</strong></div>
+            <div><span data-i18n="hud.time"></span><strong id="win-time">0:00</strong></div>
+            <div><span data-i18n="win.hints"></span><strong id="win-hints">0</strong></div>
+            <div><span>Time bonus</span><strong id="win-bonus">+0</strong></div>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-win-again" type="button" data-i18n="win.again"></button>
+            <button class="btn btn--ghost" id="btn-win-boards" type="button" data-i18n="win.boards"></button>
+            <button class="btn btn--ghost" id="btn-win-share" type="button" data-i18n="win.share"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal modal--lose" data-modal="lose" role="dialog" aria-modal="true">
+        <div class="panel panel--result">
+          <h2 class="panel__title" data-i18n="lose.title"></h2>
+          <p class="panel__sub" id="lose-title-sub"></p>
+          <div class="result__stats">
+            <div><span data-i18n="lose.score"></span><strong id="lose-score">0</strong></div>
+            <div><span data-i18n="lose.pairs"></span><strong id="lose-pairs">0</strong></div>
+          </div>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-lose-retry" type="button" data-i18n="lose.retry"></button>
+            <button class="btn btn--ghost" id="btn-lose-menu" type="button" data-i18n="lose.menu"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal modal--shuffle" data-modal="shuffle" role="dialog" aria-modal="true">
+        <div class="panel">
+          <h2 class="panel__title" data-i18n="shuffle.title"></h2>
+          <p class="panel__sub" id="shuffle-body"></p>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-shuffle-use" type="button" data-i18n="shuffle.use"></button>
+            <button class="btn btn--ghost" id="btn-shuffle-ad" type="button" data-i18n="shuffle.ad"></button>
+            <button class="btn btn--quiet" id="btn-shuffle-cancel" type="button" data-i18n="common.cancel"></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="modal modal--confirm" data-modal="confirm" role="dialog" aria-modal="true">
+        <div class="panel">
+          <h2 class="panel__title" id="confirm-title"></h2>
+          <p class="panel__sub" id="confirm-body"></p>
+          <div class="panel__actions">
+            <button class="btn btn--primary" id="btn-confirm-yes" type="button" data-i18n="common.confirm"></button>
+            <button class="btn btn--ghost" id="btn-confirm-no" type="button" data-i18n="common.cancel"></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================================================ DOMAIN -->
+    <section class="domain" id="domain-screen" hidden>
+      <div class="domain__panel">
+        <span class="brand__seal brand__seal--big">麻</span>
+        <h2 data-i18n="domain.title"></h2>
+        <p data-i18n="domain.body"></p>
+        <p class="domain__count" id="domain-count"></p>
+        <p class="domain__url">pipygames.com</p>
+      </div>
+    </section>
+
+    <div class="ad-overlay" id="ad-overlay" hidden>
+      <div class="ad-overlay__card"><span class="ad-overlay__spin"></span><p id="ad-overlay-text"></p></div>
+    </div>
+
+    <div class="toast-root" id="toast-root" aria-live="polite"></div>
+  </div>
+
+  <script>
+    /* file:// watchdog — ES modules need a server; guide the player instead of a blank page */
+    (function () {
+      if (location.protocol !== "file:") return;
+      window.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+          var line = document.getElementById("splash-line");
+          var el = document.getElementById("domain-screen");
+          if (line && !el) {
+            line.innerHTML = "This build needs a local server.<br>Run <b>一键启动.bat</b> (or tools/start.py) to play.";
+          }
+        }, 1500);
+      });
+    })();
+  </script>
+  <script src="src/sdk/sdk.config.js"></script>
+  <script src="src/sdk/gamesdk.js"></script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
